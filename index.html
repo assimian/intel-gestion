@@ -1229,6 +1229,8 @@
     ];
 
     const SHOP_URL = "https://outilgestion.mychariow.store";
+    const CHARIOW_PRODUITS = {lavauto:"prd_94wnor7k",bargest:"prd_2ostfk11",aqua:"prd_qdafpkub",boulangerie:"prd_ziy1vwc5",quin:"prd_1tpm75ii",boutique:"prd_vxt6wgtx"};
+    const chariowUrl = id => CHARIOW_PRODUITS[id] ? SHOP_URL + "/" + CHARIOW_PRODUITS[id] : SHOP_URL;
     const WHATSAPP_URL = "https://wa.me/2250142064388";
 
     // Création des cartes catalogue.
@@ -1287,7 +1289,7 @@
               <p><strong>Appareils :</strong> 2 appareils inclus.</p>
               <p><strong>Appareil supplémentaire :</strong> +9 000 FCFA.</p>
               <div class="buy-actions">
-                <a href="${SHOP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acheter via Chariow →</a>
+                <a href="${chariowUrl(p.id)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acheter via Chariow →</a>
                 <span class="btn btn-disabled" aria-disabled="true">Payer directement</span>
                 <p style="text-align:center;font-size:12px;margin:0;color:var(--muted)">Bientôt disponible</p>
               </div>
