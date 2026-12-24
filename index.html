@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1B2F55">
+  <meta name="description" content="Intel-Gestion propose des logiciels de gestion hors ligne pour commerçants, artisans et PME en Afrique francophone. Licence à vie, sans abonnement.">
+  <meta name="keywords" content="logiciel de gestion, logiciel hors ligne, Côte d'Ivoire, Afrique francophone, commerce, PME, Intel-Gestion">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Intel-Gestion | Les bons outils pour votre activité">
+  <meta property="og:description" content="Découvrez nos logiciels de gestion hors ligne conçus pour les professionnels et les PME.">
+  <meta property="og:locale" content="fr_FR">
+  <title>Intel-Gestion | Logiciels de gestion hors ligne pour professionnels</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Intel-Gestion",
+    "description": "Plateforme de logiciels de gestion hors ligne pour commerçants et PME d'Afrique francophone.",
+    "email": "",
+    "telephone": "+2250142064388",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "CI"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #1B2F55;
+      --navy-dark: #12223F;
+      --orange: #F5821F;
+      --orange-hover: #dc6c0e;
+      --bg: #F4F6F9;
+      --white: #fff;
+      --text: #26344a;
+      --muted: #68768a;
+      --border: #e1e6ee;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(27,47,85,.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    img, svg { max-width: 100%; }
+
+    .container {
+      width: min(1160px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 8px 0;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: -.8px;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      background: var(--navy);
+      color: white;
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    .logo span em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--navy);
+      transition: color .2s;
+    }
+
+    nav a:hover, nav a.active { color: var(--orange); }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: var(--bg);
+      color: var(--navy);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 22px;
+    }
+
+    main { min-height: 70vh; }
+
+    .page { display: none; padding: 0 0 75px; }
+    .page.active { display: block; }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 78px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border: 75px solid rgba(255,255,255,.045);
+      border-radius: 50%;
+      right: -100px;
+      top: -150px;
+    }
+
+    .hero-content { max-width: 690px; position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(245,130,31,.16);
+      color: #ffb36e;
+      padding: 6px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 19px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.14;
+      letter-spacing: -1.8px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #d7dfeb;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 750;
+      font-size: 14px;
+      transition: .2s;
+      text-align: center;
+    }
+
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-hover); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.65);
+      color: white;
+      background: transparent;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+
+    .btn-disabled {
+      background: #e7eaf0;
+      color: #778398;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .trust-strip {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .trust-item span { font-size: 22px; }
+
+    .section-heading {
+      text-align: center;
+      max-width: 690px;
+      margin: 0 auto 36px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(25px, 4vw, 34px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: -.8px;
+    }
+
+    .section-heading p { color: var(--muted); }
+
+    .section { padding: 75px 0; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(27,47,85,.12);
+    }
+
+    .product-icon {
+      width: 54px;
+      height: 54px;
+      background: #f0f3f8;
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      border-radius: 13px;
+      margin-bottom: 18px;
+    }
+
+    .product-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 5px;
+    }
+
+    .product-card .trade {
+      color: var(--orange);
+      font-weight: 750;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      font-size: 13px;
+      flex: 1;
+      margin-bottom: 19px;
+    }
+
+    .product-card .price {
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .product-card .btn { width: 100%; }
+
+    .center { text-align: center; margin-top: 35px; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .why-card {
+      background: white;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .why-card .icon { font-size: 30px; margin-bottom: 14px; }
+    .why-card h3 { color: var(--navy); margin-bottom: 9px; font-size: 17px; }
+    .why-card p { color: var(--muted); font-size: 13px; }
+
+    .custom-banner {
+      background: var(--navy);
+      color: white;
+      padding: 48px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .custom-banner h2 { font-size: 27px; margin-bottom: 9px; }
+    .custom-banner p { color: #d3ddeb; }
+
+    .page-header {
+      background: var(--navy);
+      color: white;
+      padding: 44px 0;
+    }
+
+    .page-header h1 { font-size: 35px; margin-bottom: 10px; }
+    .page-header p { color: #d7dfeb; }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .panel h2, .panel h3 { color: var(--navy); margin-bottom: 13px; }
+    .panel p { color: var(--muted); margin-bottom: 15px; }
+
+    .detail-price {
+      font-size: 34px;
+      color: var(--navy);
+      font-weight: 900;
+      margin: 15px 0;
+    }
+
+    .feature-list { list-style: none; margin: 20px 0; }
+    .feature-list li { padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .feature-list li::before { content: "✓"; color: #24845b; font-weight: 900; margin-right: 10px; }
+
+    .buy-actions { display: grid; gap: 11px; margin-top: 20px; }
+    .buy-actions .btn { width: 100%; }
+
+    .note {
+      background: #fff7ed;
+      border-left: 4px solid var(--orange);
+      padding: 14px 17px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #67401e;
+      margin-top: 18px;
+    }
+
+    .pricing-card {
+      background: white;
+      max-width: 540px;
+      margin: auto;
+      padding: 36px;
+      text-align: center;
+      border: 2px solid var(--orange);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .pricing-card h2 { color: var(--navy); }
+    .pricing-card .price { font-size: 39px; font-weight: 900; color: var(--navy); margin: 15px 0; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .step {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .step-number {
+      background: var(--orange);
+      color: white;
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-weight: 900;
+      margin-bottom: 15px;
+    }
+
+    .step h3 { color: var(--navy); font-size: 16px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 13px; }
+
+    .faq-list { max-width: 820px; margin: auto; display: grid; gap: 12px; }
+
+    details {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 17px 20px;
+    }
+
+    summary { cursor: pointer; font-weight: 750; color: var(--navy); }
+    details p { color: var(--muted); margin-top: 12px; font-size: 14px; }
+
+    .legal-content {
+      background: white;
+      border-radius: var(--radius);
+      padding: 35px;
+      border: 1px solid var(--border);
+    }
+
+    .legal-content h2 { color: var(--navy); font-size: 20px; margin: 25px 0 9px; }
+    .legal-content h2:first-child { margin-top: 0; }
+    .legal-content p, .legal-content li { color: var(--muted); margin-bottom: 10px; }
+    .legal-content ul { padding-left: 22px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .contact-box {
+      background: white;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .contact-box h2 { color: var(--navy); margin-bottom: 12px; }
+    .contact-box p { color: var(--muted); margin-bottom: 16px; }
+
+    footer {
+      background: var(--navy-dark);
+      color: white;
+      padding: 55px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+
+    footer h3 { margin-bottom: 16px; font-size: 16px; }
+    footer p { color: #c1cddd; font-size: 13px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 9px; }
+    footer a { color: #c1cddd; font-size: 13px; }
+    footer a:hover { color: var(--orange); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.13);
+      padding-top: 19px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: #aebbd0;
+      font-size: 12px;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 20px;
+      z-index: 99;
+      background: #168b53;
+      color: white;
+      padding: 12px 17px;
+      border-radius: 50px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .whatsapp-float:hover { background: #106c40; }
+
+    .empty-state {
+      text-align: center;
+      background: white;
+      padding: 55px 25px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .empty-state .icon { font-size: 52px; margin-bottom: 15px; }
+    .empty-state h2 { color: var(--navy); margin-bottom: 12px; }
+    .empty-state p { color: var(--muted); margin-bottom: 22px; }
+
+    @media (max-width: 950px) {
+      nav { gap: 12px; }
+      nav a { font-size: 12px; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .navbar { min-height: 68px; }
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+
+      nav.open { display: flex; }
+      nav a { padding: 11px 8px; font-size: 14px; border-bottom: 1px solid var(--border); }
+
+      .hero { padding: 60px 0; }
+      .hero p { font-size: 15px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .detail-layout, .contact-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .custom-banner { flex-direction: column; align-items: flex-start; padding: 30px; }
+      .page { padding: 0 0 55px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .legal-content { padding: 23px; }
+    }
+
+    @media (max-width: 460px) {
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { font-size: 11px; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .pricing-card { padding: 25px 18px; }
+      .detail-price { font-size: 29px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    Des solutions numériques pensées pour les professionnels d'Afrique francophone.
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <a href="#accueil" class="logo" aria-label="Intel-Gestion, accueil">
+        <span class="logo-mark" aria-hidden="true">IG</span>
+        <span>Intel-<em>Gestion</em></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+
+      <nav id="mainNav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#tarifs">Tarifs</a>
+        <a href="#saas">Solutions SaaS</a>
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Accueil -->
+    <section class="page" id="accueil">
+      <div class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <span class="eyebrow">DES LOGICIELS POUR LES PROFESSIONNELS</span>
+            <h1>Les bons outils pour votre activité.</h1>
+            <p>
+              Simplifiez votre quotidien professionnel avec des logiciels de gestion
+              hors ligne conçus pour répondre aux réalités des commerçants,
+              artisans et PME d'Afrique francophone.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogue" class="btn btn-primary">Découvrir nos logiciels →</a>
+              <a href="#fonctionnement" class="btn btn-outline">Comment ça marche ?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip">
+        <div class="container trust-grid">
+          <div class="trust-item"><span>📴</span> Fonctionnement hors ligne</div>
+          <div class="trust-item"><span>🔑</span> Licence sans abonnement</div>
+          <div class="trust-item"><span>💻</span> Jusqu'à 2 appareils</div>
+          <div class="trust-item"><span>🛡️</span> Garantie selon le logiciel</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Un logiciel adapté à votre métier</h2>
+            <p>Chaque activité a ses propres réalités. Découvrez notre gamme de logiciels spécialisés.</p>
+          </div>
+          <div class="products-grid" id="homeProducts"></div>
+          <div class="center">
+            <a href="#catalogue" class="btn btn-primary">Voir les 8 logiciels</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:#fff">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Pourquoi choisir Intel-Gestion ?</h2>
+            <p>Des solutions conçues pour faciliter l'utilisation des outils numériques dans votre activité.</p>
+          </div>
+          <div class="why-grid">
+            <article class="why-card">
+              <div class="icon">📴</div>
+              <h3>Travaillez hors ligne</h3>
+              <p>Utilisez votre logiciel sans connexion Internet après son installation et son activation.</p>
+            </article>
+            <article class="why-card">
+              <div class="icon">💳</div>
+              <h3>Un paiement unique</h3>
+              <p>La licence Standard est proposée sans abonnement mensuel obligatoire.</p>
+            </article>
+            <article class="why-card">
+              <div class="icon">🎯</div>
+              <h3>Des outils spécialisés</h3>
+              <p>Des logiciels conçus autour des besoins propres à différents secteurs professionnels.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="custom-banner">
+            <div>
+              <h2>Besoin d'un logiciel sur mesure ?</h2>
+              <p>Intel-Gestion, vos logiciels sur mesure.</p>
+              <p style="margin-top:8px">Parlons de votre activité et de vos besoins spécifiques.</p>
+            </div>
+            <a href="https://wa.me/2250142064388" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Discuter sur WhatsApp →</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Catalogue -->
+    <section class="page" id="catalogue">
+      <div class="page-header">
+        <div class="container">
+          <h1>Notre catalogue</h1>
+          <p>Découvrez nos 8 logiciels spécialisés pour les professionnels.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="products-grid" id="catalogProducts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pages individuelles générées depuis le tableau unique -->
+    <div id="productPages"></div>
+
+    <!-- Tarifs -->
+    <section class="page" id="tarifs">
+      <div class="page-header">
+        <div class="container">
+          <h1>Nos tarifs</h1>
+          <p>Une tarification simple pour accéder à nos outils de gestion.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="pricing-card">
+            <span class="eyebrow" style="background:#fff1e4;color:#bd5b0a">OFFRE STANDARD</span>
+            <h2>Licence Standard</h2>
+            <div class="price">29 000 FCFA</div>
+            <p style="color:var(--muted)">Paiement unique pour le logiciel choisi.</p>
+            <ul class="feature-list" style="text-align:left">
+              <li>Licence sans abonnement</li>
+              <li>Utilisation hors ligne</li>
+              <li>Licence pour 2 appareils</li>
+              <li>Garantie selon le logiciel choisi</li>
+              <li>Possibilité d'ajouter un troisième appareil</li>
+            </ul>
+            <p><strong>3e appareil : +9 000 FCFA</strong></p>
+            <p>Niveaux Premium et Business disponibles sur la boutique.</p>
+            <a href="https://outilgestion.mychariow.store" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;margin-top:15px">Accéder à la boutique →</a>
+          </div>
+          <div class="note" style="max-width:540px;margin:25px auto">
+            Les prix affichés sont exprimés en francs CFA (FCFA). Les conditions détaillées applicables à chaque achat sont présentées au moment de la commande.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SaaS -->
+    <section class="page" id="saas">
+      <div class="page-header">
+        <div class="container">
+          <h1>Nos solutions SaaS</h1>
+          <p>Découvrez prochainement nos solutions accessibles en ligne.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="empty-state">
+            <div class="icon">☁️</div>
+            <h2>Bientôt disponibles</h2>
+            <p>Intel-Gestion prépare de nouvelles solutions SaaS pour accompagner les entreprises dans leur développement.</p>
+            <p>Inscrivez-vous sur notre liste d'attente pour être informé de leur disponibilité.</p>
+            <a href="https://wa.me/2250142064388?text=Bonjour%2C%20je%20souhaite%20rejoindre%20la%20liste%20d%27attente%20des%20solutions%20SaaS%20Intel-Gestion." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Rejoindre la liste d'attente →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fonctionnement -->
+    <section class="page" id="fonctionnement">
+      <div class="page-header">
+        <div class="container">
+          <h1>Comment ça marche ?</h1>
+          <p>Quelques étapes pour choisir et utiliser votre logiciel.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="steps">
+            <article class="step">
+              <div class="step-number">1</div>
+              <h3>Choisissez votre logiciel</h3>
+              <p>Identifiez le logiciel correspondant à votre secteur d'activité.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <h3>Passez votre commande</h3>
+              <p>Accédez à notre boutique Chariow pour consulter les offres et effectuer votre achat.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <h3>Recevez votre licence</h3>
+              <p>Suivez les instructions de livraison et d'activation communiquées après votre commande.</p>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <h3>Utilisez votre logiciel</h3>
+              <p>Installez et utilisez votre logiciel conformément à son guide d'utilisation.</p>
+            </article>
+          </div>
+          <div class="note">
+            La compatibilité dépend du logiciel et des appareils concernés. Consultez les informations de la boutique avant votre achat.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="page" id="faq">
+      <div class="page-header">
+        <div class="container">
+          <h1>Questions fréquentes</h1>
+          <p>Les réponses aux questions courantes sur nos logiciels.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container">
+          <div class="faq-list">
+            <details>
+              <summary>Les logiciels fonctionnent-ils sans Internet ?</summary>
+              <p>Oui. Les logiciels présentés sont conçus pour fonctionner hors ligne après leur installation et leur activation, sous réserve des éventuelles opérations nécessitant une connexion.</p>
+            </details>
+            <details>
+              <summary>Quel est le prix d'un logiciel ?</summary>
+              <p>La licence Standard est proposée à 29 000 FCFA pour chaque logiciel. Les niveaux Premium et Business sont disponibles sur la boutique.</p>
+            </details>
+            <details>
+              <summary>Combien d'appareils sont autorisés ?</summary>
+              <p>La licence Standard couvre deux appareils. L'ajout d'un troisième appareil est proposé à 9 000 FCFA.</p>
+            </details>
+            <details>
+              <summary>Dois-je payer un abonnement mensuel ?</summary>
+              <p>Non. La licence Standard est proposée avec un paiement unique, sans abonnement mensuel obligatoire.</p>
+            </details>
+            <details>
+              <summary>Quelle est la durée de la garantie ?</summary>
+              <p>Elle dépend du logiciel : 7, 10 ou 14 jours après l'achat. La durée applicable est indiquée sur la fiche de chaque logiciel.</p>
+            </details>
+            <details>
+              <summary>Comment acheter un logiciel ?</summary>
+              <p>Cliquez sur le bouton Acheter via Chariow de la fiche du logiciel souhaité pour accéder à notre boutique.</p>
+            </details>
+            <details>
+              <summary>Les logiciels fonctionnent-ils sur téléphone ?</summary>
+              <p>La compatibilité dépend du produit. Vérifiez les appareils pris en charge sur la fiche de l'offre avant votre commande. Les logiciels ne sont pas annoncés comme compatibles avec tous les téléphones.</p>
+            </details>
+            <details>
+              <summary>Peut-on demander un logiciel personnalisé ?</summary>
+              <p>Oui. Intel-Gestion propose également des prestations de développement sur mesure. Contactez-nous pour présenter votre projet et recevoir une proposition.</p>
+            </details>
+            <details>
+              <summary>Comment demander un remboursement ?</summary>
+              <p>Contactez-nous via WhatsApp en indiquant votre numéro de commande et le logiciel concerné. Consultez également notre politique de remboursement.</p>
+            </details>
+            <details>
+              <summary>Les solutions SaaS sont-elles disponibles ?</summary>
+              <p>Les solutions SaaS sont actuellement annoncées comme bientôt disponibles. Vous pouvez rejoindre notre liste d'attente sur WhatsApp.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="page" id="contact">
+      <div class="page-header">
+        <div class="container">
+          <h1>Contactez Intel-Gestion</h1>
+          <p>Une question sur un logiciel ou un projet personnalisé ? Échangeons.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container contact-grid">
+          <div class="contact-box">
+            <h2>Parlons de votre activité</h2>
+            <p>Notre équipe est disponible pour répondre à vos demandes d'informations concernant les logiciels, les commandes et les projets sur mesure.</p>
+            <p><strong>WhatsApp :</strong> 01 42 06 43 88</p>
+            <a href="https://wa.me/2250142064388" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Nous écrire sur WhatsApp</a>
+          </div>
+          <div class="contact-box">
+            <h2>Un logiciel sur mesure ?</h2>
+            <p>Vous avez un besoin particulier qui ne correspond pas à nos logiciels actuels ? Présentez-nous votre projet.</p>
+            <p><strong>Intel-Gestion, vos logiciels sur mesure.</strong></p>
+            <a href="https://wa.me/2250142064388?text=Bonjour%2C%20je%20souhaite%20discuter%20d%27un%20logiciel%20sur%20mesure." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Présenter mon projet →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CGV -->
+    <section class="page" id="cgv">
+      <div class="page-header">
+        <div class="container">
+          <h1>Conditions générales de vente</h1>
+          <p>Conditions applicables aux commandes effectuées auprès d'Intel-Gestion.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container legal-content">
+          <h2>1. Identification du vendeur</h2>
+          <p>Les produits présentés sur ce site sont proposés par Intel-Gestion, activité en cours de formalisation, Côte d'Ivoire. Contact : WhatsApp 01 42 06 43 88.</p>
+
+          <h2>2. Objet</h2>
+          <p>Les présentes conditions définissent les modalités de présentation, de commande, de paiement et de fourniture des logiciels et services commercialisés sous la marque Intel-Gestion.</p>
+
+          <h2>3. Produits et services</h2>
+          <p>Intel-Gestion commercialise notamment des logiciels de gestion hors ligne destinés à différents secteurs professionnels. Les caractéristiques propres à chaque produit sont précisées sur sa fiche et sur la boutique de vente.</p>
+          <p>Les descriptions constituent une présentation commerciale. L'acheteur doit vérifier les caractéristiques, la compatibilité et les conditions d'utilisation avant de commander.</p>
+
+          <h2>4. Prix</h2>
+          <p>Le prix Standard affiché sur le présent site est de 29 000 FCFA par logiciel. Les niveaux Premium et Business peuvent être proposés sur la boutique. Le troisième appareil est proposé à 9 000 FCFA supplémentaires, selon les conditions de l'offre applicable.</p>
+          <p>Les prix et éventuels frais supplémentaires applicables sont indiqués avant la validation de la commande.</p>
+
+          <h2>5. Commande</h2>
+          <p>Les commandes sont effectuées par l'intermédiaire de la boutique Chariow ou de tout autre canal de vente officiellement communiqué par Intel-Gestion. L'acheteur doit fournir des informations exactes permettant le traitement de sa commande.</p>
+          <p>La commande est considérée comme acceptée après confirmation du paiement et validation selon les modalités du canal de vente utilisé.</p>
+
+          <h2>6. Paiement</h2>
+          <p>Les moyens de paiement disponibles sont ceux indiqués sur la boutique au moment de la commande. L'acheteur est invité à vérifier le montant et le bénéficiaire avant toute transaction.</p>
+
+          <h2>7. Livraison et activation</h2>
+          <p>Les modalités de livraison, de téléchargement et d'activation sont communiquées après la commande. L'acheteur doit suivre les instructions fournies et conserver ses informations de licence.</p>
+
+          <h2>8. Licence d'utilisation</h2>
+          <p>La licence Standard couvre deux appareils. L'ajout d'un troisième appareil est soumis à un supplément de 9 000 FCFA. La licence autorise l'utilisation du logiciel dans les limites de l'offre achetée. Elle ne transfère pas à l'acheteur les droits de propriété intellectuelle sur le logiciel.</p>
+          <p>Sauf autorisation écrite, la reproduction, la revente, la distribution non autorisée, la modification ou la décompilation du logiciel sont interdites, sous réserve des exceptions prévues par la loi applicable.</p>
+
+          <h2>9. Garantie commerciale</h2>
+          <p>Une garantie commerciale satisfait ou remboursé est proposée pendant la durée indiquée sur la fiche du logiciel, à compter de l'achat : 7, 10 ou 14 jours selon le produit. Les conditions et modalités de demande sont précisées dans la politique de remboursement.</p>
+          <p>Cette garantie commerciale ne limite pas les droits légaux impératifs dont bénéficie éventuellement le consommateur.</p>
+
+          <h2>10. Responsabilité</h2>
+          <p>L'acheteur est responsable de la sauvegarde régulière de ses données, de la sécurité de ses appareils et de l'utilisation appropriée du logiciel. Intel-Gestion ne peut garantir l'absence absolue d'interruption ou d'erreur informatique.</p>
+          <p>Les logiciels constituent des outils d'aide à la gestion et ne remplacent pas les conseils d'un professionnel comptable, fiscal ou juridique.</p>
+
+          <h2>11. Propriété intellectuelle</h2>
+          <p>Les logiciels, contenus, marques, éléments graphiques et documents associés demeurent protégés par les droits de propriété intellectuelle applicables.</p>
+
+          <h2>12. Réclamations et litiges</h2>
+          <p>Pour toute question ou réclamation, l'acheteur peut contacter Intel-Gestion par WhatsApp au 01 42 06 43 88. Les parties chercheront une solution amiable avant toute procédure contentieuse. Les dispositions impératives du droit applicable demeurent réservées.</p>
+
+          <h2>13. Modification des conditions</h2>
+          <p>Intel-Gestion peut actualiser les présentes conditions. Les conditions applicables à une commande sont celles portées à la connaissance de l'acheteur au moment de sa validation, sous réserve des dispositions légales applicables.</p>
+
+          <div class="note">Document indicatif à faire relire et valider par un juriste en Côte d'Ivoire avant publication commerciale.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentions légales -->
+    <section class="page" id="mentions">
+      <div class="page-header">
+        <div class="container">
+          <h1>Mentions légales</h1>
+          <p>Informations relatives à l'éditeur du site.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container legal-content">
+          <h2>Éditeur du site</h2>
+          <p><strong>Nom commercial :</strong> Intel-Gestion.</p>
+          <p><strong>Statut :</strong> activité en cours de formalisation, Côte d'Ivoire.</p>
+          <p><strong>Contact :</strong> WhatsApp 01 42 06 43 88.</p>
+
+          <h2>Activité</h2>
+          <p>Intel-Gestion présente et commercialise des logiciels de gestion hors ligne destinés aux commerçants, artisans et PME, ainsi que des prestations de développement logiciel sur mesure.</p>
+
+          <h2>Hébergement</h2>
+          <p>Les informations relatives à l'hébergeur technique du présent site devront être complétées par l'éditeur avec la dénomination, l'adresse et les coordonnées exactes du prestataire utilisé.</p>
+
+          <h2>Propriété intellectuelle</h2>
+          <p>Les textes, éléments graphiques, marques, logos, logiciels et autres contenus du site sont protégés par les dispositions applicables en matière de propriété intellectuelle. Toute reproduction non autorisée est interdite.</p>
+
+          <h2>Responsabilité</h2>
+          <p>Intel-Gestion s'efforce de fournir des informations exactes et actualisées. Toutefois, aucune garantie absolue n'est donnée concernant l'exhaustivité ou l'absence d'erreur des informations présentées.</p>
+
+          <h2>Liens externes</h2>
+          <p>Le site peut contenir des liens vers des plateformes tierces, notamment la boutique Chariow et WhatsApp. Intel-Gestion ne contrôle pas les politiques ni le fonctionnement de ces plateformes.</p>
+
+          <div class="note">Les informations légales doivent être complétées avec les coordonnées officielles de l'hébergeur et relues par un juriste avant publication.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confidentialité -->
+    <section class="page" id="confidentialite">
+      <div class="page-header">
+        <div class="container">
+          <h1>Politique de confidentialité</h1>
+          <p>Informations sur la protection de vos données personnelles.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container legal-content">
+          <h2>1. Responsable du traitement</h2>
+          <p>Le responsable du traitement est Intel-Gestion, activité en cours de formalisation, Côte d'Ivoire. Contact : WhatsApp 01 42 06 43 88.</p>
+
+          <h2>2. Données concernées</h2>
+          <p>Dans le cadre des demandes et commandes, les données susceptibles d'être communiquées comprennent notamment :</p>
+          <ul>
+            <li>Nom et prénom, lorsqu'ils sont fournis ;</li>
+            <li>Numéro de téléphone et coordonnées de contact ;</li>
+            <li>Informations relatives à une commande ou une demande d'assistance ;</li>
+            <li>Informations techniques strictement nécessaires au traitement d'une demande.</li>
+          </ul>
+          <p>Le présent site ne comporte pas de formulaire de collecte directe de données dans sa version actuelle.</p>
+
+          <h2>3. Finalités</h2>
+          <p>Les données peuvent être utilisées pour traiter les commandes, répondre aux demandes, assurer le support client, traiter les réclamations et respecter les obligations légales applicables.</p>
+
+          <h2>4. Partage des données</h2>
+          <p>Les données peuvent être communiquées aux prestataires nécessaires à la vente et à l'exécution des services, notamment aux plateformes de paiement, de distribution et de communication utilisées. Elles ne sont pas destinées à être vendues à des tiers.</p>
+
+          <h2>5. Conservation</h2>
+          <p>Les données sont conservées pendant une durée proportionnée aux finalités poursuivies et aux obligations légales applicables. Les durées précises doivent être définies et documentées par Intel-Gestion.</p>
+
+          <h2>6. Sécurité</h2>
+          <p>Intel-Gestion s'engage à prendre des mesures raisonnables pour protéger les informations communiquées contre l'accès, la divulgation, la modification ou la destruction non autorisés.</p>
+
+          <h2>7. Droits des personnes</h2>
+          <p>Conformément à la réglementation applicable, les personnes concernées peuvent demander l'accès à leurs données, leur rectification ou leur suppression lorsque cela est juridiquement possible, ainsi que l'exercice des autres droits prévus par la loi.</p>
+          <p>Les demandes peuvent être adressées par WhatsApp au 01 42 06 43 88.</p>
+
+          <h2>8. Cookies et technologies similaires</h2>
+          <p>La présente version du site n'intègre pas de dispositif publicitaire ou analytique tiers volontairement installé. Les plateformes externes accessibles par lien peuvent appliquer leurs propres règles relatives aux cookies et données personnelles.</p>
+
+          <h2>9. Modifications</h2>
+          <p>Cette politique peut être actualisée afin de tenir compte des évolutions des services ou de la réglementation.</p>
+
+          <div class="note">Cette politique est un modèle initial. Elle doit être adaptée aux traitements réellement effectués et validée par un juriste spécialisé en protection des données en Côte d'Ivoire.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Remboursement -->
+    <section class="page" id="remboursement">
+      <div class="page-header">
+        <div class="container">
+          <h1>Politique de remboursement</h1>
+          <p>Les conditions de notre garantie satisfait ou remboursé.</p>
+        </div>
+      </div>
+      <div class="section">
+        <div class="container legal-content">
+          <h2>1. Principe</h2>
+          <p>Intel-Gestion propose une garantie commerciale satisfait ou remboursé sur les logiciels concernés. La durée dépend du logiciel acheté et commence à compter de la date d'achat confirmée.</p>
+
+          <h2>2. Durée par logiciel</h2>
+          <ul id="refundList"></ul>
+
+          <h2>3. Comment demander un remboursement ?</h2>
+          <p>Le client doit contacter Intel-Gestion via WhatsApp au 01 42 06 43 88 pendant la période de garantie.</p>
+          <p>Il doit communiquer les informations permettant d'identifier la commande, notamment :</p>
+          <ul>
+            <li>Son nom ou les coordonnées utilisées lors de l'achat ;</li>
+            <li>Le logiciel concerné ;</li>
+            <li>La date et la référence de la commande ;</li>
+            <li>Le moyen de paiement utilisé.</li>
+          </ul>
+
+          <h2>4. Traitement de la demande</h2>
+          <p>Intel-Gestion vérifie la commande et la date d'achat, puis communique au client les modalités de traitement de sa demande. Le remboursement accepté est effectué selon les possibilités du moyen de paiement initial ou une autre modalité convenue avec le client.</p>
+          <p>Le délai effectif peut dépendre des prestataires de paiement concernés. Les modalités sont communiquées au client lors de la confirmation.</p>
+
+          <h2>5. Droits légaux</h2>
+          <p>La présente garantie commerciale ne supprime ni ne limite les droits impératifs dont le consommateur pourrait bénéficier en vertu de la législation applicable.</p>
+
+          <div class="note">Pour toute demande, contactez-nous au 01 42 06 43 88. Les conditions définitives doivent être relues par un juriste avant publication.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color:white;margin-bottom:18px">
+            <span class="logo-mark" style="background:var(--orange)">IG</span>
+            <span style="color:white">Intel-<em>Gestion</em></span>
+          </div>
+          <p>Les bons outils pour votre activité. Des logiciels de gestion hors ligne conçus pour les professionnels d'Afrique francophone.</p>
+        </div>
+        <div>
+          <h3>Nos logiciels</h3>
+          <ul id="footerProducts"></ul>
+          <ul>
+            <li><a href="#catalogue">Tout le catalogue →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations</h3>
+          <ul>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#fonctionnement">Comment ça marche</a></li>
+            <li><a href="#saas">Solutions SaaS</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informations légales</h3>
+          <ul>
+            <li><a href="#cgv">Conditions générales de vente</a></li>
+            <li><a href="#mentions">Mentions légales</a></li>
+            <li><a href="#confidentialite">Confidentialité</a></li>
+            <li><a href="#remboursement">Remboursement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Intel-Gestion. Tous droits réservés.</span>
+        <span>Les bons outils pour votre activité.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/2250142064388" target="_blank" rel="noopener noreferrer" aria-label="Contacter Intel-Gestion sur WhatsApp au 01 42 06 43 88">
+    <span aria-hidden="true">◉</span> WhatsApp · 01 42 06 43 88
+  </a>
+
+  <script>
+    // Source unique des données des huit logiciels.
+    const logiciels = [
+      {
+        id: "lavauto",
+        nom: "LavAuto Pro",
+        metier: "Stations de lavage automobile",
+        icon: "🚗",
+        garantie: 7,
+        description: "Un logiciel de gestion hors ligne conçu pour accompagner les professionnels des stations de lavage automobile dans leur activité quotidienne."
+      },
+      {
+        id: "bargest",
+        nom: "BarGestion Pro",
+        metier: "Bars, maquis et buvettes",
+        icon: "🍹",
+        garantie: 7,
+        description: "Un logiciel de gestion hors ligne conçu pour les exploitants de bars, maquis et buvettes qui souhaitent disposer d'un outil adapté à leur métier."
+      },
+      {
+        id: "aqua",
+        nom: "AquaCompta",
+        metier: "Production et vente d'eau",
+        icon: "💧",
+        garantie: 10,
+        description: "Un logiciel de gestion hors ligne conçu pour les professionnels de la production et de la vente d'eau."
+      },
+      {
+        id: "boulangerie",
+        nom: "Boulangerie d'Or",
+        metier: "Boulangeries",
+        icon: "🥖",
+        garantie: 10,
+        description: "Un logiciel de gestion hors ligne conçu pour accompagner les professionnels de la boulangerie dans leur activité."
+      },
+      {
+        id: "quin",
+        nom: "QuinCompta",
+        metier: "Quincailleries",
+        icon: "🔩",
+        garantie: 14,
+        description: "Un logiciel de gestion hors ligne conçu pour les commerçants spécialisés dans la vente de produits de quincaillerie."
+      },
+      {
+        id: "boutique",
+        nom: "BoutiqueStyle Pro",
+        metier: "Boutiques de vêtements",
+        icon: "👗",
+        garantie: 14,
+        description: "Un logiciel de gestion hors ligne conçu pour les professionnels de la vente de vêtements et d'articles de mode."
+      },
+      {
+        id: "eleva",
+        nom: "ÉlevaCompta",
+        metier: "Élevage",
+        icon: "🐓",
+        garantie: 14,
+        description: "Un logiciel de gestion hors ligne conçu pour accompagner les professionnels du secteur de l'élevage."
+      },
+      {
+        id: "piece",
+        nom: "PièceCompta Pro",
+        metier: "Pièces détachées automobiles",
+        icon: "⚙️",
+        garantie: 14,
+        description: "Un logiciel de gestion hors ligne conçu pour les professionnels de la commercialisation de pièces détachées automobiles."
+      }
+    ];
+
+    const SHOP_URL = "https://outilgestion.mychariow.store";
+    const WHATSAPP_URL = "https://wa.me/2250142064388";
+
+    // Création des cartes catalogue.
+    function productCard(p) {
+      return `
+        <article class="product-card">
+          <div class="product-icon" role="img" aria-label="${p.nom}">${p.icon}</div>
+          <h3>${p.nom}</h3>
+          <div class="trade">${p.metier}</div>
+          <p>${p.description}</p>
+          <div class="price">29 000 FCFA</div>
+          <a href="#${p.id}" class="btn btn-secondary">Découvrir le logiciel →</a>
+        </article>
+      `;
+    }
+
+    document.getElementById("homeProducts").innerHTML =
+      logiciels.slice(0, 3).map(productCard).join("");
+
+    document.getElementById("catalogProducts").innerHTML =
+      logiciels.map(productCard).join("");
+
+    // Génération des fiches individuelles à partir du tableau.
+    document.getElementById("productPages").innerHTML = logiciels.map(p => `
+      <section class="page" id="${p.id}">
+        <div class="page-header">
+          <div class="container">
+            <div style="font-size:38px;margin-bottom:10px" role="img" aria-label="${p.nom}">${p.icon}</div>
+            <h1>${p.nom}</h1>
+            <p>${p.metier}</p>
+          </div>
+        </div>
+        <div class="section">
+          <div class="container detail-layout">
+            <article class="panel">
+              <h2>Un outil pensé pour votre activité</h2>
+              <p>${p.description}</p>
+              <h3>Présentation</h3>
+              <p>${p.nom} est un logiciel de gestion hors ligne destiné aux professionnels du secteur : ${p.metier.toLowerCase()}.</p>
+              <p>Il est proposé pour accompagner votre activité avec une solution numérique spécialisée. Consultez la boutique pour découvrir les caractéristiques détaillées et les conditions de l'offre.</p>
+              <h3>Conditions de la licence Standard</h3>
+              <ul class="feature-list">
+                <li>Utilisation hors ligne après installation et activation</li>
+                <li>Licence pour 2 appareils</li>
+                <li>3e appareil disponible avec supplément de 9 000 FCFA</li>
+                <li>Sans abonnement mensuel obligatoire</li>
+                <li>Garantie satisfait ou remboursé sous ${p.garantie} jours après achat</li>
+              </ul>
+              <div class="note">Niveaux Premium et Business disponibles sur la boutique.</div>
+            </article>
+            <aside class="panel">
+              <h2>Licence Standard</h2>
+              <div class="detail-price">29 000 FCFA</div>
+              <p>Paiement unique.</p>
+              <p><strong>Garantie :</strong> ${p.garantie} jours après achat.</p>
+              <p><strong>Appareils :</strong> 2 appareils inclus.</p>
+              <p><strong>Appareil supplémentaire :</strong> +9 000 FCFA.</p>
+              <div class="buy-actions">
+                <a href="${SHOP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Acheter via Chariow →</a>
+                <span class="btn btn-disabled" aria-disabled="true">Payer directement</span>
+                <p style="text-align:center;font-size:12px;margin:0;color:var(--muted)">Bientôt disponible</p>
+              </div>
+              <div style="margin-top:25px">
+                <a href="#catalogue" style="color:var(--navy);font-weight:750">← Retour au catalogue</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    `).join("");
+
+    // Liste des durées de garantie dans la page remboursement.
+    document.getElementById("refundList").innerHTML = logiciels.map(p =>
+      `<li><strong>${p.nom} :</strong> ${p.garantie} jours après achat.</li>`
+    ).join("");
+
+    // Liens vers les logiciels dans le pied de page.
+    document.getElementById("footerProducts").innerHTML = logiciels.map(p =>
+      `<li><a href="#${p.id}">${p.nom}</a></li>`
+    ).join("");
+
+    // Navigation par hash : une seule section visible à la fois.
+    const knownPages = [
+      "accueil", "catalogue", "tarifs", "saas", "fonctionnement",
+      "faq", "contact", "cgv", "mentions", "confidentialite",
+      "remboursement", ...logiciels.map(p => p.id)
+    ];
+
+    function navigate() {
+      let page = location.hash.replace("#", "") || "accueil";
+      if (!knownPages.includes(page)) page = "accueil";
+
+      document.querySelectorAll(".page").forEach(section => {
+        section.classList.toggle("active", section.id === page);
+      });
+
+      document.querySelectorAll("nav a").forEach(link => {
+        const active = link.getAttribute("href") === "#" + page;
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+
+      document.title = page === "accueil"
+        ? "Intel-Gestion | Les bons outils pour votre activité"
+        : page === "catalogue"
+          ? "Catalogue des logiciels | Intel-Gestion"
+          : page === "tarifs"
+            ? "Tarifs | Intel-Gestion"
+            : page === "faq"
+              ? "Questions fréquentes | Intel-Gestion"
+              : `${page.charAt(0).toUpperCase() + page.slice(1)} | Intel-Gestion`;
+
+      document.getElementById("mainNav").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+      document.getElementById("menuToggle").setAttribute("aria-label", "Ouvrir le menu");
+
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.addEventListener("hashchange", navigate);
+
+    // Menu mobile accessible.
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    menuToggle.addEventListener("click", () => {
+      const opened = mainNav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(opened));
+      menuToggle.setAttribute("aria-label", opened ? "Fermer le menu" : "Ouvrir le menu");
+      menuToggle.textContent = opened ? "✕" : "☰";
+    });
+
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Initialisation de la page.
+    navigate();
+  </script>
+</body>
+</html>
